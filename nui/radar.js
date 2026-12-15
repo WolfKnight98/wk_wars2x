@@ -398,7 +398,7 @@ function setPlate( cam, plate, index )
 
 	// Update all of the p elements with the new plate 
 	pl.text.find( "p" ).each( function( i, obj ) {
-		$( this ).html( plate );
+		$( this ).text( plate );
 	} );
 }
 
@@ -555,7 +555,7 @@ function playLockAudio( ant, dir, vol )
 function updateDisplays( ps, ants )
 {
 	// Update the patrol speed
-	elements.patrolSpeed.html( ps );
+	elements.patrolSpeed.text( ps );
 
 	// Iterate through the antenna data 
 	for ( let ant in ants ) 
@@ -566,8 +566,8 @@ function updateDisplays( ps, ants )
 			let e = elements.antennas[ant]; 
 
 			// Update the target and fast speeds
-			e.targetSpeed.html( ants[ant][0].speed ); 
-			e.fastSpeed.html( ants[ant][1].speed ); 
+			e.targetSpeed.text( ants[ant][0].speed );
+			e.fastSpeed.text( ants[ant][1].speed );
 
 			// Update the directional arrows
 			setAntennaDirs( ant, ants[ant][0].dir, ants[ant][1].dir );
@@ -598,11 +598,11 @@ function menu( optionText, option )
 	clearEverything(); 
 
 	// Set the target and fast box to the option text
-	elements.antennas.front.targetSpeed.html( optionText[0] );
-	elements.antennas.front.fastSpeed.html( optionText[1] );
+	elements.antennas.front.targetSpeed.text( optionText[0] );
+	elements.antennas.front.fastSpeed.text( optionText[1] );
 
 	// Set the patrol speed to the value 
-	elements.patrolSpeed.html( option );
+	elements.patrolSpeed.text( option );
 }
 
 var keyLockTimeout; 
