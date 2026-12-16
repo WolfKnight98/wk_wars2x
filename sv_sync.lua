@@ -33,28 +33,45 @@
 --[[----------------------------------------------------------------------------------
 	Sync server events
 ----------------------------------------------------------------------------------]]--
+
+local function CanSyncTo( src, target )
+	target = tonumber( target )
+	if ( not target or target <= 0 or target == src ) then return false end
+
+	local srcPed, tgtPed = GetPlayerPed( src ), GetPlayerPed( target )
+	if ( srcPed == 0 or tgtPed == 0 ) then return false end
+
+	local srcVeh = GetVehiclePedIsIn( srcPed, false )
+	return srcVeh ~= 0 and srcVeh == GetVehiclePedIsIn( tgtPed, false )
+end
+
 RegisterNetEvent( "wk_wars2x_sync:sendPowerState" )
 AddEventHandler( "wk_wars2x_sync:sendPowerState", function( target, state )
+	if ( not CanSyncTo( source, target ) ) then return end
 	TriggerClientEvent( "wk_wars2x_sync:receivePowerState", target, state )
 end )
 
 RegisterNetEvent( "wk_wars2x_sync:sendAntennaPowerState" )
 AddEventHandler( "wk_wars2x_sync:sendAntennaPowerState", function( target, state, ant )
+	if ( not CanSyncTo( source, target ) ) then return end
 	TriggerClientEvent( "wk_wars2x_sync:receiveAntennaPowerState", target, state, ant )
 end )
 
 RegisterNetEvent( "wk_wars2x_sync:sendAntennaMode" )
 AddEventHandler( "wk_wars2x_sync:sendAntennaMode", function( target, ant, mode )
+	if ( not CanSyncTo( source, target ) ) then return end
 	TriggerClientEvent( "wk_wars2x_sync:receiveAntennaMode", target, ant, mode )
 end )
 
 RegisterNetEvent( "wk_wars2x_sync:sendLockAntennaSpeed" )
 AddEventHandler( "wk_wars2x_sync:sendLockAntennaSpeed", function( target, ant, data )
+	if ( not CanSyncTo( source, target ) ) then return end
 	TriggerClientEvent( "wk_wars2x_sync:receiveLockAntennaSpeed", target, ant, data )
 end )
 
 RegisterNetEvent( "wk_wars2x_sync:sendLockCameraPlate" )
 AddEventHandler( "wk_wars2x_sync:sendLockCameraPlate", function( target, cam, data )
+	if ( not CanSyncTo( source, target ) ) then return end
 	TriggerClientEvent( "wk_wars2x_sync:receiveLockCameraPlate", target, cam, data )
 end )
 
@@ -64,15 +81,18 @@ end )
 ----------------------------------------------------------------------------------]]--
 RegisterNetEvent( "wk_wars2x_sync:requestRadarData" )
 AddEventHandler( "wk_wars2x_sync:requestRadarData", function( target )
+	if ( not CanSyncTo( source, target ) ) then return end
 	TriggerClientEvent( "wk_wars2x_sync:getRadarDataFromDriver", target, source )
 end )
 
 RegisterNetEvent( "wk_wars2x_sync:sendRadarDataForPassenger" )
 AddEventHandler( "wk_wars2x_sync:sendRadarDataForPassenger", function( playerFor, data )
+	if ( not CanSyncTo( source, playerFor ) ) then return end
 	TriggerClientEvent( "wk_wars2x_sync:receiveRadarData", playerFor, data )
 end )
 
 RegisterNetEvent( "wk_wars2x_sync:sendUpdatedOMData" )
 AddEventHandler( "wk_wars2x_sync:sendUpdatedOMData", function( playerFor, data )
+	if ( not CanSyncTo( source, playerFor ) ) then return end
 	TriggerClientEvent( "wk_wars2x_sync:receiveUpdatedOMData", playerFor, data )
 end )
